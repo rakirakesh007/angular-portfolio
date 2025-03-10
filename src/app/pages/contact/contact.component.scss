@@ -1,0 +1,94 @@
+.contact-section {
+    display: flex;
+    align-items: center;
+  
+    padding: 40px 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 150px;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      padding: 40px 24px;
+    }
+  }
+  
+
+.contact-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.contact-container {
+  padding: 20px;
+  @media (max-width: 768px) {
+    padding: 0px;
+  }
+}
+
+.contact-card {
+  max-width: 800px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 10px;
+  color: #ff4d4d;
+  background: whitesmoke;
+  box-shadow: 8px 8px 15px rgba(0,0,0,0.1),
+              -8px -8px 15px rgba(255,255,255,0.8),
+              inset 2px 2px 5px rgba(255,255,255,0.9),
+              inset -2px -2px 5px rgba(0,0,0,0.05);
+}
+
+.form-group {
+  display: flex;
+  gap: 20px;
+}
+
+mat-form-field {
+  flex: 1;
+  color: #ff4d4d;
+}
+
+mat-form-field input, mat-form-field textarea {
+  color: #ff4d4d !important;
+}
+
+mat-form-field .mat-mdc-floating-label {
+  color: #ff4d4d;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content; /* Prevents full-width expansion */
+}
+
+
+mat-icon {
+  margin-left: 8px;
+}
+
+// Add these styles to your existing SCSS
+::ng-deep .mat-mdc-form-field {
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover .mdc-notched-outline__leading,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover .mdc-notched-outline__notch,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover .mdc-notched-outline__trailing {
+    border-color: #ff4d4d !important;
+  }
+
+  .mat-mdc-input-element::placeholder {
+    color: rgba(255, 77, 77, 0.6);
+  }
+
+  .mdc-text-field--focused .mdc-notched-outline__leading,
+  .mdc-text-field--focused .mdc-notched-outline__notch,
+  .mdc-text-field--focused .mdc-notched-outline__trailing {
+    border-color: #ff4d4d !important;
+  }
+}

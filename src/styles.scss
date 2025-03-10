@@ -1,0 +1,139 @@
+// Variables
+$font-primary: 'Poppins', sans-serif;
+$font-secondary: 'Work Sans', sans-serif;
+$color-primary: #ff4d4d;
+$color-text: #444;
+$color-white: #fff;
+$shadow-base: rgba(0, 0, 0, 0.1);
+
+// Reset & Base Styles
+* {
+  font-family: $font-primary;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 16px;
+  color: $color-text;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-secondary;
+  font-weight: 600;
+}
+
+p, a, li, span {
+  font-family: $font-primary;
+  font-weight: 300;
+}
+
+section {
+  scroll-margin-top: 64px;
+}
+
+.hire-me-btn {
+  min-width: 130px;
+  height: 40px;
+  padding: 5px 10px;
+  position: relative;
+  display: inline-block;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: $color-white;
+  background: $color-primary;
+  box-shadow: 2px 2px 8px $shadow-base;
+  transition: transform 0.3s ease;
+  z-index: 1;
+
+  &:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: darken($color-primary, 15%);
+    border-radius: 5px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover:after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  &:active {
+    transform: translateY(2px);
+  }
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 24px;
+  color: $color-primary;
+  font-weight: 600;
+  font-size: 36px;
+  text-transform: capitalize;
+  padding-bottom: 10px;
+  
+  span {
+    color: $color-primary;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba($color-primary, 0.2);
+    border-radius: 2px;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: $color-primary;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+  
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+// Override Material's default styles
+::ng-deep {
+  .mat-drawer-container,
+  .mat-sidenav-content,
+  .mat-mdc-sidenav-content {
+    background-color: transparent !important;
+    z-index: auto !important;
+    overflow: visible !important;
+  }
+}
+
+// Ensure sections are properly stacked
+section {
+  position: relative;
+  z-index: 1;
+}

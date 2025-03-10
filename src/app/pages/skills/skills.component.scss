@@ -1,0 +1,235 @@
+// Variables
+$primary-color: #ff4d4d;
+$primary-light: #ff8080;
+$text-color: #2d3436;
+$white: #ffffff;
+$shadow-dark: rgba(0, 0, 0, 0.1);
+$shadow-light: rgba(255, 255, 255, 0.8);
+$transition-default: all 0.3s ease;
+$transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin neumorphic-shadow($size: 8px) {
+  box-shadow: 
+    #{$size} #{$size} #{$size * 2} $shadow-dark,
+    #{-$size} #{-$size} #{$size * 2} $shadow-light;
+}
+
+// Section Layout
+.skills-section {
+  @include flex-center;
+  padding: 40px 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.skill-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skill-item {
+  background: linear-gradient(145deg, $white, #f5f5f5);
+  padding: 2rem;
+  border-radius: 20px;
+  @include neumorphic-shadow;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, $primary-color, $primary-light);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+  
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+      15px 15px 25px rgba(0, 0, 0, 0.2),
+      -15px -15px 25px rgba(255, 255, 255, 0.95);
+    
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .skill-percentage {
+      background: $primary-color;
+      color: $white;
+      transform: scale(1.1);
+    }
+
+    .skill-name-with-icon {
+      i {
+        transform: rotate(360deg);
+        background: linear-gradient(145deg, #fff5f5, #ffe0e0);
+        color: $primary-color;
+      }
+    }
+
+    mat-progress-bar {
+      ::ng-deep .mat-progress-bar-fill::after {
+        animation: progressFill 1s ease-out forwards;
+      }
+    }
+  }
+}
+
+// Update transition for smooth icon rotation
+.skill-name-with-icon i {
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+// Update transition for percentage
+.skill-percentage {
+  transition: all 0.3s ease;
+}
+
+
+@keyframes progressFill {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+// Skill Info Layout
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  align-items: center;
+}
+
+// Icon Styles
+.skill-name-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  i {
+    @include flex-center;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    transition: $transition-default;
+    @include neumorphic-shadow(4px);
+    
+    &:hover {
+      transform: rotate(360deg);
+    }
+    
+    // Icon-specific styles
+    &.fab.fa-html5 { color: #e34f26; background: linear-gradient(145deg, #fff5f2, #ffe6e0); }
+    &.fab.fa-js { color: #f7df1e; background: linear-gradient(145deg, #fffef2, #fff9e0); }
+    &.fab.fa-php { color: #777bb4; background: linear-gradient(145deg, #f5f5fa, #e6e7f0); }
+    &.fab.fa-wordpress { color: #21759b; background: linear-gradient(145deg, #f2f9fc, #e0f1f8); }
+    &.fas.fa-mobile-alt { color: #6c5ce7; background: linear-gradient(145deg, #f4f3fc, #e8e6f0); }
+    &.fas.fa-bug { color: #a8e6cf; background: linear-gradient(145deg, #f5fffa, #e6fff0); }
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+      width: 35px;
+      height: 35px;
+    }
+  }
+}
+
+// Text Styles
+.skill-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: $text-color;
+}
+
+.skill-percentage {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: $primary-color;
+  background: linear-gradient(145deg, #fff5f5, #ffe0e0);
+  padding: 6px 14px;
+  border-radius: 20px;
+  @include neumorphic-shadow(3px);
+}
+
+// Progress Bar Styles
+::ng-deep .mat-progress-bar {
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+
+  .mat-progress-bar-fill::after {
+    background: linear-gradient(90deg, $primary-color 0%, $primary-light 100%);
+  }
+
+  .mat-progress-bar-buffer {
+    background: #f0f0f0;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .skill-items {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .skill-item {
+    width: 100%; // Full width on mobile
+    min-width: unset;
+    box-shadow: 6px 6px 12px rgba(0,0,0,0.1),
+                -6px -6px 12px rgba(255,255,255,0.8);
+    
+    &:hover {
+      box-shadow: 8px 8px 16px rgba(0,0,0,0.15),
+                  -8px -8px 16px rgba(255,255,255,0.9);
+    }
+  }
+
+  .skill-name-with-icon i {
+    font-size: 1.5rem;
+    width: 35px;
+    height: 35px;
+  }
+}
+
+// Add a subtle gradient background animation
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

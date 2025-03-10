@@ -1,0 +1,18 @@
+<section class="skills-section">
+  <div class="skills-content">
+    <h1 class="section-title">My Skills</h1>
+    
+    <div class="skill-items">
+      <div class="skill-item" *ngFor="let skill of skills">
+        <div class="skill-info">
+          <div class="skill-name-with-icon">
+            <i [class]="skill.icon"></i>
+            <span class="skill-name">{{ skill.name }}</span>
+          </div>
+          <span class="skill-percentage">{{ skill.percentage }}%</span>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="skill.percentage"></mat-progress-bar>
+      </div>
+    </div>
+  </div>
+</section>

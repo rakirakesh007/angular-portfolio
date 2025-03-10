@@ -1,0 +1,31 @@
+<section class="projects-section">
+  <div class="projects-content">
+    <h1 class="section-title">My Projects</h1>
+    
+    <div class="project-items">
+      <div class="project-item" *ngFor="let project of projects">
+        <div class="project-image">
+          <img [src]="project.image" [alt]="project.title">
+          <div class="project-overlay">
+            <button class="project-btn" (click)="openLink(project.demoLink)">
+              <i class="fas fa-eye"></i> Demo
+            </button>
+            <button class="project-btn" (click)="openLink(project.githubLink)">
+              <i class="fab fa-github"></i> Code
+            </button>
+          </div>
+        </div>
+        
+        <div class="project-info">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="project-tech">
+            <span class="tech-tag" *ngFor="let tech of project.technologies">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

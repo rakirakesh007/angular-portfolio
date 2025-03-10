@@ -1,0 +1,164 @@
+// Variables
+$primary-color: #ff4d4d;
+$text-color: #333;
+$text-secondary: #666;
+$bg-alt: #f7f7f7;
+$white: #ffffff;
+$border-color: rgba($primary-color, 0.1);
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin responsive-padding {
+  padding: 120px 24px 40px;
+  @media (max-width: 768px) {
+    padding: 20px 20px 40px;
+  }
+}
+
+@mixin card-shadow {
+  box-shadow: 
+    12px 12px 20px rgba(0, 0, 0, 0.15),
+    -12px -12px 20px rgba(255, 255, 255, 0.9);
+}
+
+// Variables
+$bg-primary: #f8f9fa;  
+$bg-alt: #edf2f7;
+
+::ng-deep .mat-drawer-container {
+  background-color: transparent !important;
+}
+
+.section {
+  background-color: $bg-primary;
+  
+  &-alt {
+    @extend .section;
+    background-color: $bg-alt;
+  }
+}
+
+// Hero Section
+.hero-section {
+  // min-height: calc(100vh - 64px - 100px); // Adjust based on your navbar and footer heights
+  background-color: $bg-primary;
+  @include responsive-padding;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  background-color: $white;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+// Hero Content
+.hero-content {
+  flex: 1;
+
+  .title {
+    font-size: 48px;
+    font-weight: 700;
+    color: $text-color;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 24px;
+    margin-bottom: 24px;
+
+    .highlight {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+
+  .description {
+    color: $text-secondary;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+}
+
+// Stats Card
+.stats-card {
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  
+  padding: 24px;
+  border-radius: 12px;
+  @include card-shadow;
+  min-width: 240px;
+  border: 1px solid $border-color;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+      15px 15px 25px rgba(0, 0, 0, 0.2),
+      -15px -15px 25px rgba(255, 255, 255, 0.95);
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 12px 0;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $border-color;
+    }
+
+    h3 {
+      font-size: 32px;
+      font-weight: 700;
+      color: $primary-color;
+      margin-bottom: 4px;
+
+      span {
+        font-size: 24px;
+        opacity: 0.8;
+      }
+    }
+
+    p {
+      font-size: 14px;
+      color: $text-secondary;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    @include flex-center;
+    padding: 16px;
+
+    .stat-item {
+      flex: 1;
+      padding: 0 12px;
+
+      &:not(:last-child) {
+        border-bottom: none;
+        border-right: 1px solid $border-color;
+      }
+
+      h3 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+

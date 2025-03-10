@@ -1,0 +1,194 @@
+// Variables
+$primary-color: #ff4d4d;
+$text-color: #333;
+$transition: all 0.3s ease-in-out;
+$mobile-breakpoint: 780px;
+
+// Navbar
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 10px 20px;
+  transition: $transition;
+
+  &.scrolled {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Logo
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+
+  .logo-text {
+    color: $text-color;
+  }
+
+  .logo-highlight, .logo-dot {
+    color: $primary-color;
+  }
+
+  .logo-dot {
+    font-size: 28px;
+    margin-left: -2px;
+    animation: pulse 2s infinite;
+  }
+}
+
+// Desktop Navigation
+.desktop-nav {
+  display: none;
+  margin-left: auto;
+  
+  @media (min-width: $mobile-breakpoint) {
+    display: flex;
+    gap: 4px;
+  }
+
+  a {
+    color: $text-color;
+    font-weight: 500;
+    position: relative;
+    transition: $transition;
+
+    i {
+      font-size: 16px;
+      margin-right: 8px;
+    }
+
+    &:before {
+      content: '';
+      background: $primary-color;
+      position: absolute;
+      bottom: 3px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      transition: $transition;
+    }
+
+    &:hover::before {
+      width: 100%;
+    }
+
+    &.active {
+      color: $primary-color;
+      font-weight: 600;
+    }
+  }
+}
+
+// Mobile Menu Button
+.menu-button {
+  margin-left: auto;
+  color: $text-color;
+  font-size: 24px;
+  
+  @media (min-width: $mobile-breakpoint) {
+    display: none;
+  }
+}
+
+// Sidenav Container
+.sidenav-container {
+  // position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  pointer-events: none; // Allow clicks to pass through
+  
+  .sidenav {
+    pointer-events: auto; // Enable clicks for sidenav
+    z-index: 1001;
+    width: 280px;
+    height: 100% !important;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .mat-drawer-content {
+    pointer-events: auto; // Enable clicks for content
+    background: transparent;
+  }
+}
+
+// Mobile Sidenav
+.sidenav {
+  width: 280px;
+  height: 100% !important;
+  max-height: none;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  mat-nav-list {
+    padding: 16px;
+    
+    a {
+      margin: 8px 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: $text-color;
+      font-size: 16px;
+      font-weight: 500;
+      transition: $transition;
+      display: flex;
+      align-items: center;
+      
+      i {
+        margin-right: 12px;
+        width: 24px;
+        text-align: center;
+        color: $primary-color;
+        font-size: 18px;
+      }
+
+      &:hover {
+        background-color: rgba($primary-color, 0.1);
+        transform: translateX(5px);
+      }
+
+      &.active {
+        background-color: $primary-color;
+        color: white;
+        
+        i {
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+// Material Override Styles
+::ng-deep {
+  .mdc-list-item__primary-text,
+  .mat-list-item-content {
+    color: $text-color !important;
+  }
+  
+  .mat-drawer-end {
+    border-radius: 0 !important;
+  }
+}
+
+// Animation
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+

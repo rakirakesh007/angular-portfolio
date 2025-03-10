@@ -1,0 +1,198 @@
+// Variables
+$primary-color: #ff4d4d;
+$text-primary: #2d3436;
+$text-secondary: #636e72;
+$white: #ffffff;
+$shadow-dark: rgba(0, 0, 0, 0.1);
+$shadow-light: rgba(255, 255, 255, 0.8);
+$transition: all 0.3s ease;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin neumorphic-shadow($size: 8px) {
+  box-shadow: 
+    #{$size} #{$size} #{$size * 2} $shadow-dark,
+    #{-$size} #{-$size} #{$size * 2} $shadow-light;
+}
+
+.testimonials-section {
+  padding: 40px 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testimonials-carousel {
+  position: relative;
+  @include flex-center;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.testimonial-items {
+  display: flex;
+  gap: 2rem;
+  transition: $transition;
+}
+
+.testimonial-item {
+  flex: 0 0 calc(33.333% - 1.33rem);
+  background: linear-gradient(145deg, $white, #f5f5f5);
+  padding: 2rem;
+  border-radius: 20px;
+  @include neumorphic-shadow;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.testimonial-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.author-name {
+  font-size: 1.2rem;
+  color: $text-primary;
+  margin-bottom: 0.5rem;
+}
+
+.author-position {
+  color: $text-secondary;
+  font-size: 0.9rem;
+}
+
+.testimonial-quote {
+  color: $text-secondary;
+  line-height: 1.6;
+  font-style: italic;
+  margin: 0;
+}
+
+.nav-btn {
+  background: $white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  @include flex-center;
+  @include neumorphic-shadow(4px);
+  transition: $transition;
+
+  &:hover {
+    background: $primary-color;
+    color: $white;
+  }
+}
+
+.carousel-indicators {
+  @include flex-center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+
+  .indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #ddd;
+    cursor: pointer;
+    transition: $transition;
+
+    &.active {
+      background: $primary-color;
+      transform: scale(1.2);
+    }
+  }
+}
+
+// Update the media queries for better breakpoints
+@media (max-width: 1200px) {
+  .testimonial-item {
+    flex: 0 0 calc(50% - 0.75rem);
+    min-width: calc(50% - 0.75rem);
+  }
+
+  .testimonial-items {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-item {
+    flex: 0 0 100%;
+    min-width: 100%;
+    margin: 0;
+  }
+
+  .testimonial-items {
+    overflow-x: hidden;
+    gap: 1rem;
+  }
+
+  .nav-btn {
+    display: none;
+  }
+}
+
+// Add these responsive styles
+@media (max-width: 1024px) {
+  .testimonials-carousel {
+    padding: 0 20px;
+  }
+
+  .testimonial-items {
+    gap: 20px;
+  }
+
+  .testimonial-item {
+    min-width: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials-carousel {
+    padding: 0;
+  }
+
+  .testimonial-items {
+    overflow-x: hidden;
+  }
+
+  .testimonial-item {
+    min-width: 100%;
+    margin: 0;
+  }
+
+  .mobile-hidden {
+    display: none;
+  }
+
+  .mobile-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+
+    span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.active {
+        background: $primary-color;
+        transform: scale(1.2);
+      }
+    }
+  }
+}
