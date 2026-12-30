@@ -24,14 +24,12 @@ export class NavbarComponent {
     { id: 'about', label: 'About', icon: 'fa-user' },
     { id: 'skills', label: 'Skills', icon: 'fa-brain' },
     { id: 'services', label: 'Services', icon: 'fa-hand-holding-heart' },
-    { id: 'projects', label: 'Projects', icon: 'fa-briefcase' },
-    { id: 'testimonials', label: 'Testimonials', icon: 'fa-star' },
-    { id: 'contact', label: 'Contact', icon: 'fa-envelope' }
+    { id: 'projects', label: 'Projects', icon: 'fa-briefcase' }
   ];
   @HostListener('window:scroll', [])
 
   onScroll(): void {
-    const sections = ['home', 'about', 'skills', 'services', 'projects', 'testimonials', 'contact'];
+    const sections = ['home', 'about', 'skills', 'services', 'projects'];
     let currentSection = 'home';
 
     for (let section of sections) {

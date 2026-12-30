@@ -18,24 +18,24 @@ interface Service {
 export class ServicesComponent {
   readonly services: Service[] = [
     {
+      icon: 'fas fa-bug',
+      name: 'Bug Fixes',
+      description: 'Fixing console, build, form and routing errors in Angular apps.'
+    },
+    {
       icon: 'fas fa-code',
-      name: 'Web Development',
-      description: 'Creating responsive and user-friendly websites using modern technologies and best practices.'
+      name: 'New Screens',
+      description: 'Building pages, forms, tables and dashboards.'
     },
     {
       icon: 'fas fa-mobile-alt',
-      name: 'App Development',
-      description: 'Building native and cross-platform mobile applications for iOS and Android.'
-    },
-    {
-      icon: 'fas fa-paint-brush',
-      name: 'UI/UX Design',
-      description: 'Designing intuitive and engaging user interfaces with focus on user experience.'
+      name: 'Mobile Layouts',
+      description: 'Making your web app work well on small screens.'
     },
     {
       icon: 'fas fa-server',
-      name: 'Backend Development',
-      description: 'Developing robust server-side applications and RESTful APIs.'
+      name: 'API Integration',
+      description: 'Connecting your Angular frontend to your REST API.'
     }
   ];
 }

@@ -7,8 +7,8 @@ interface Project {
   description: string;
   image: string;
   technologies: string[];
-  demoLink: string;
-  githubLink: string;
+  demoLink?: string;
+  githubLink?: string;
 }
 
 @Component({
@@ -21,28 +21,25 @@ interface Project {
 export class ProjectsComponent {
   readonly projects: Project[] = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-featured online shopping platform with cart and payment integration.',
-      image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800',
-      technologies: ['Angular', 'Node.js', 'MongoDB'],
-      demoLink: 'https://demo.example.com',
-      githubLink: 'https://github.com/example/project'
+      title: 'DesiMasalaHub',
+      description: 'My business website for selling spices, with search, categories and an English / Hindi switch. Built with AI assistance and still being developed.',
+      image: 'projects/desimasalahub.png',
+      technologies: ['Angular'],
+      demoLink: 'https://packagingapp.onrender.com/customer'
     },
     {
-      title: 'Task Management App',
-      description: 'A collaborative task management application with real-time updates.',
-      image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800',
-      technologies: ['React', 'Firebase', 'Material-UI'],
-      demoLink: 'https://demo.example.com',
-      githubLink: 'https://github.com/example/project'
+      title: 'RYNSH Fashion',
+      description: 'My clothing business website, with product browsing by category and style. Built with AI assistance and still being developed.',
+      image: 'projects/rynsh.png',
+      technologies: ['Angular'],
+      demoLink: 'https://www.rynshfashion.com/'
     },
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-featured online shopping platform with cart and payment integration.',
-      image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800',
-      technologies: ['Angular', 'Node.js', 'MongoDB'],
-      demoLink: 'https://demo.example.com',
-      githubLink: 'https://github.com/example/project'
+      title: 'Portfolio Website',
+      description: 'This single-page portfolio, built with Angular and Angular Material.',
+      image: 'projects/portfolio.png',
+      technologies: ['Angular', 'Angular Material', 'SCSS'],
+      githubLink: 'https://github.com/rakirakesh007/angular-portfolio'
     }
   ];
 

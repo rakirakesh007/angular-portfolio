@@ -4,7 +4,6 @@ import { SharedModule } from '../../shared/shared.module';
 
 interface Skill {
   name: string;
-  percentage: number;
   icon: string;
 }
 
@@ -17,35 +16,11 @@ interface Skill {
 })
 export class SkillsComponent {
   skills: Skill[] = [
-    {
-      name: 'HTML / CSS',
-      percentage: 90,
-      icon: 'fab fa-html5'
-    },
-    {
-      name: 'Javascript / jQuery',
-      percentage: 95,
-      icon: 'fab fa-js'
-    },
-    {
-      name: 'PHP',
-      percentage: 70,
-      icon: 'fab fa-php'
-    },
-    {
-      name: 'Responsive Design',
-      percentage: 80,
-      icon: 'fas fa-mobile-alt'
-    },
-    {
-      name: 'WordPress / CMS',
-      percentage: 85,
-      icon: 'fab fa-wordpress'
-    },
-    {
-      name: 'Testing / Debugging',
-      percentage: 75,
-      icon: 'fas fa-bug'
-    }
+    { name: 'Angular', icon: 'fab fa-angular' },
+    { name: 'TypeScript / JavaScript', icon: 'fab fa-js' },
+    { name: 'HTML / CSS', icon: 'fab fa-html5' },
+    { name: 'RxJS', icon: 'fas fa-code-branch' },
+    { name: 'Angular Material', icon: 'fas fa-layer-group' },
+    { name: 'Responsive Design', icon: 'fas fa-mobile-alt' }
   ];
 }
